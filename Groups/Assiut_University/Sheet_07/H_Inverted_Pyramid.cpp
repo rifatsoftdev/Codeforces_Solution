@@ -2,20 +2,28 @@
 
 using namespace std;
 
+void printPyramid(int level, int n) {
+    if (level == n)
+        return;
 
-int main(int argc, char const *argv[]) {
-    // int n;
-    // cin >> n;
+    // Print leading spaces
+    for (int i = 0; i < level; i++)
+        cout << " ";
 
-    // for (int i = 1; i <= n; i++) {
-    //     for (int j = 1; j <= n - i; j++) {
-    //         cout << " ";
-    //     }
-    //     for (int j = 1; j <= (2 * i - 1); j++) {
-    //         cout << "*";
-    //     }
-    //     cout << endl;
-    // }
-    
+    // Print stars
+    for (int i = 0; i < (2 * (n - level) - 1); i++)
+        cout << "*";
+
+    cout << endl;
+
+    printPyramid(level + 1, n);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    printPyramid(0, n);
+
     return 0;
 }
